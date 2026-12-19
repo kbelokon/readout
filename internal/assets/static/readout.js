@@ -565,6 +565,7 @@
     return left.length === right.length && left.every((value, index) => value === right[index]);
   }
   function morphElement(current, incoming) {
+    if (current.ownerDocument !== document) document.adoptNode(current);
     const implementation = Idiomorph;
     const outcome = implementation.morph(current, incoming, {
       morphStyle: "outerHTML",

@@ -395,6 +395,9 @@ function arraysEqual(left: readonly string[], right: readonly string[]): boolean
 }
 
 function morphElement(current: HTMLElement, incoming: HTMLElement): HTMLElement {
+    // Offscreen rows can still belong to an inert template document. Idiomorph
+    // needs a documentElement for its scratch space. Adoption keeps the row detached.
+    if (current.ownerDocument !== document) document.adoptNode(current);
     // Availability is a transaction precondition; applyListProjectionDelta owns
     // the single fail-closed catch for both a missing implementation and a morph failure.
     const implementation = Idiomorph as Required<NonNullable<typeof Idiomorph>>;
