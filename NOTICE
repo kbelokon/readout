@@ -34,14 +34,14 @@ of the bundled file. Each remains under its own license.
    internal/assets/static/fonts/GeistMono-Variable.woff2;
    license: internal/assets/static/LICENSES/geist-OFL.txt)
 
-  htmx
+  htmx 2.0.11
   Copyright (c) 2020, Big Sky Software
   BSD Zero Clause License (0BSD).
   https://github.com/bigskysoftware/htmx
   (bundled: internal/assets/static/htmx.min.js;
    license: internal/assets/static/LICENSES/htmx.txt)
 
-  idiomorph
+  idiomorph 0.8.0
   BSD Zero Clause License (0BSD).
   https://github.com/bigskysoftware/idiomorph
   (bundled: internal/assets/static/idiomorph-ext.min.js;

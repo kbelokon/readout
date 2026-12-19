@@ -182,7 +182,7 @@ export function seedFilterDraft(): void {
 
 // htmx files its history snapshot of a page under the path it last pushed or
 // replaced itself, kept in session storage under this key (vendored htmx
-// 2.0.10). A replaceState it did not make leaves that path on the old URL: the
+// 2.0.11). A replaceState it did not make leaves that path on the old URL: the
 // snapshot taken when the user leaves would be filed there, and Back to the
 // drafted URL would miss the cache -- a server re-render without the cookie
 // sort and without the scroll position. The key moves with the URL.
