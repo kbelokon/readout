@@ -632,8 +632,9 @@ describe('swap adoption', () => {
         const preparedTbody = fragment.querySelector('tbody') as HTMLTableSectionElement;
         const preparedSpacers = preparedTbody.querySelectorAll(':scope > tr.ro-vspacer');
         expect(preparedTbody.children).toHaveLength(2);
-        expect(preparedSpacers[0].firstElementChild).toHaveStyle({ height: '360px' });
-        expect(preparedSpacers[1].firstElementChild).toHaveStyle({ height: '940px' });
+        // Detached fragments have no computed style until the swap.
+        expect((preparedSpacers[0].firstElementChild as HTMLElement).style.height).toBe('360px');
+        expect((preparedSpacers[1].firstElementChild as HTMLElement).style.height).toBe('940px');
 
         document
             .getElementById('resource-list-content')
@@ -693,9 +694,10 @@ describe('swap adoption', () => {
             (prepared.querySelector(':scope > tr.ro-vspacer:first-child td') as HTMLElement).style
                 .height,
         ).toBe('0px');
-        expect(prepared.querySelector(':scope > tr.ro-vspacer:last-child td')).toHaveStyle({
-            height: '800px',
-        });
+        expect(
+            (prepared.querySelector(':scope > tr.ro-vspacer:last-child td') as HTMLElement).style
+                .height,
+        ).toBe('800px');
         document.body.replaceChildren(fragment.firstElementChild as Element);
         virtualizeAfterSwap();
 
