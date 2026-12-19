@@ -551,6 +551,28 @@ describe('server-trusting delta apply', () => {
         expect(content.querySelector('tbody > tr[data-key="dev/c"]')).toBeNull();
     });
 
+    test('adopts an offscreen template row before morphing it without mounting it', () => {
+        mount(['dev/a'], { windowed: true });
+        const current = listProjectionRowByKey('dev/a') as HTMLElement;
+        const template = document.createElement('template');
+        template.content.append(current);
+        current.remove();
+        expect(current.ownerDocument.documentElement).toBeNull();
+        vi.stubGlobal('Idiomorph', {
+            morph(target: HTMLElement, incoming: HTMLElement) {
+                expect(target.ownerDocument).toBe(document);
+                return morphInPlace(target, incoming);
+            },
+        });
+
+        const result = apply({ upsert: [{ key: 'dev/a', row: row('dev/a', 'Updated') }] });
+
+        expect(result.ok).toBe(true);
+        expect(listProjectionRowByKey('dev/a')).toBe(current);
+        expect(current.isConnected).toBe(false);
+        expect(current).toHaveTextContent('Updated');
+    });
+
     test('places supplied cards independently of windowed row ownership', () => {
         const content = mount(['dev/a', 'dev/b'], { cards: true, windowed: true });
 

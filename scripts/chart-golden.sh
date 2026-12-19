@@ -23,7 +23,10 @@ fail=0
 # `# Source:` header) and the two labels that change on every release bump are
 # dropped, so neither a comment edit nor a version bump invalidates a golden.
 normalize() {
-  grep -v -E '^\s*(#|helm\.sh/chart:|app\.kubernetes\.io/version:)'
+  grep -v -E '^\s*(#|helm\.sh/chart:|app\.kubernetes\.io/version:)' |
+    # Helm 4 adds empty lines at EOF. Preserve any inside the manifest.
+    awk 'length == 0 { pending++; next }
+         { while (pending > 0) { print ""; pending-- } print }'
 }
 
 render() {

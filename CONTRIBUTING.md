@@ -25,8 +25,8 @@ one, so it pins the helm 3 the release packaging uses; to reproduce the helm 4
 leg locally, install it alongside:
 
 ```sh
-mise install helm@4.2.1
-mise exec helm@4.2.1 -- bash scripts/chart-gate-matrix.sh chart
+mise install helm@4.3.3
+mise exec helm@4.3.3 -- bash scripts/chart-gate-matrix.sh chart
 ```
 
 Every `scripts/chart-*.sh` also honours a `HELM` variable holding a path to the

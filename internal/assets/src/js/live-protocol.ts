@@ -82,8 +82,7 @@ export interface LiveV2Cursor {
 export type DecodeLiveV2Result = { ok: true; value: LiveV2Envelope } | { ok: false };
 
 export type ApplyLiveV2DeltaResult =
-    | { ok: true; cursor: LiveV2Cursor; summary: ListProjectionDeltaSummary }
-    | { ok: false };
+    { ok: true; cursor: LiveV2Cursor; summary: ListProjectionDeltaSummary } | { ok: false };
 
 export interface ListDeltaAppliedDetail {
     readonly deletedKeys: ReadonlySet<string>;

@@ -37,9 +37,9 @@ FULL_ATTEMPT = REPORT_DIR / "full-attempt.json"
 SANITY_PACKAGE = "tools/mutation/testdata/sanity"
 GREMLINS_MODULE = "github.com/go-gremlins/gremlins"
 GREMLINS_VERSION = "v0.6.0"
-GO_VERSION = "1.27.3"
-PYTHON_VERSION = "3.13.15"
-ZIG_VERSION = "0.16.0"
+GO_VERSION = "1.27.5"
+PYTHON_VERSION = "3.13.18"
+ZIG_VERSION = "0.17.1"
 REPORT_SCHEMA_VERSION = 2
 PACKAGES = (
     "cmd/readout",

@@ -394,7 +394,7 @@ func baseDefaultServices() []runtime.Object {
 			Type:      corev1.ServiceTypeClusterIP,
 			ClusterIP: "10.96.0.10",
 			Selector:  map[string]string{"app": "frontend"},
-			Ports:     []corev1.ServicePort{{Port: 80, Protocol: corev1.ProtocolTCP, TargetPort: intstrFromInt(8080)}},
+			Ports:     []corev1.ServicePort{{Port: 80, Protocol: corev1.ProtocolTCP, TargetPort: intstr.FromInt32(8080)}},
 		},
 	}
 	kubernetes := &corev1.Service{
@@ -402,7 +402,7 @@ func baseDefaultServices() []runtime.Object {
 		Spec: corev1.ServiceSpec{
 			Type:      corev1.ServiceTypeClusterIP,
 			ClusterIP: "10.96.0.1",
-			Ports:     []corev1.ServicePort{{Port: 443, Protocol: corev1.ProtocolTCP, TargetPort: intstrFromInt(6443)}},
+			Ports:     []corev1.ServicePort{{Port: 443, Protocol: corev1.ProtocolTCP, TargetPort: intstr.FromInt32(6443)}},
 		},
 	}
 	return []runtime.Object{
@@ -715,9 +715,6 @@ func joinComma(items []string) string {
 	}
 	return out
 }
-
-// intstrFromInt builds an IntOrString from an int (service targetPort).
-func intstrFromInt(v int) intstr.IntOrString { return intstr.FromInt(v) }
 
 func tptr(t metav1.Time) *metav1.Time { return &t }
 
