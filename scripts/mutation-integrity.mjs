@@ -29,6 +29,7 @@ export const mutationStageRelativePath = '.mutation-stage';
 
 const fixedMutationInputs = [
   '.mise.toml',
+  'internal/assets/static/idiomorph-ext.min.js',
   'internal/assets/static/readout.js',
   'package-lock.json',
   'package.json',
@@ -49,6 +50,8 @@ const fixedMutationInputs = [
   'vitest.config.ts',
 ];
 const mutationTestDataPatterns = [
+  // clock-cells.dom.test.ts reads the shared Go/TypeScript clock cases at module load.
+  'internal/web/testdata/clock_cells_cases.json',
   // prefs.test.ts enumerates this shared Go/TypeScript codec corpus at module load.
   'internal/web/testdata/prefs_golden/**/*.json',
   // live-render-contract.dom.test.ts consumes the server-rendered Live fragments.

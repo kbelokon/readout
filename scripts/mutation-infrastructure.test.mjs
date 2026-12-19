@@ -51,7 +51,9 @@ import { acquireMutationLock } from './mutation-lock.mjs';
 
 const fixedFixtureInputs = [
   '.mise.toml',
+  'internal/assets/static/idiomorph-ext.min.js',
   'internal/assets/static/readout.js',
+  'internal/web/testdata/clock_cells_cases.json',
   'package-lock.json',
   'package.json',
   'scripts/build-assets.mjs',
@@ -436,10 +438,16 @@ test('mutation stage is an exact input snapshot isolated from working-tree ABA',
   writeFixtureFile(repoRoot, testPath, originalTest);
   assert.deepEqual(snapshotMutationInputs(repoRoot), expectedInputs);
   assert.deepEqual(readFileSync(join(stageRoot, testPath)), originalTest);
-  assert.deepEqual(
-    readFileSync(join(stageRoot, 'internal/web/testdata/live_render_contract.json')),
-    readFileSync(join(repoRoot, 'internal/web/testdata/live_render_contract.json')),
-  );
+  for (const fileName of [
+    'internal/assets/static/idiomorph-ext.min.js',
+    'internal/web/testdata/clock_cells_cases.json',
+    'internal/web/testdata/live_render_contract.json',
+  ]) {
+    assert.deepEqual(
+      readFileSync(join(stageRoot, fileName)),
+      readFileSync(join(repoRoot, fileName)),
+    );
+  }
   assert.deepEqual(snapshotMutationInputs(stageRoot), expectedInputs);
 
   removeMutationInputStage(repoRoot);
@@ -720,6 +728,21 @@ test('checker provenance rejects changed external Vitest test data', (t) => {
     /attested mutation inputs changed.*prefs_golden\/01_simple\.json/u,
   );
 });
+
+for (const fileName of [
+  'internal/assets/static/idiomorph-ext.min.js',
+  'internal/web/testdata/clock_cells_cases.json',
+]) {
+  test(`checker provenance rejects changes to ${fileName}`, (t) => {
+    const repoRoot = makeFixture(t);
+    attestFixture(repoRoot);
+    writeFixtureFile(repoRoot, fileName, 'changed\n');
+    assert.throws(
+      () => verifyFullRunAttestation(repoRoot),
+      new RegExp(`attested mutation inputs changed.*${RegExp.escape(fileName)}`, 'u'),
+    );
+  });
+}
 
 test('checker provenance rejects a changed Live render contract', (t) => {
   const repoRoot = makeFixture(t);
