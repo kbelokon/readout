@@ -43,7 +43,8 @@ expect_pass() {
 # regex. Use it to pin a rendered VALUE, not just an exit code.
 expect_grep() {
   local desc="$1" pattern="$2"; shift 2
-  if "$HELM" template readout "$CHART_DIR" "$@" 2>/dev/null | grep -q -E "$pattern"; then
+  # Read the entire render so an early match cannot give Helm SIGPIPE under pipefail.
+  if "$HELM" template readout "$CHART_DIR" "$@" 2>/dev/null | grep -E "$pattern" >/dev/null; then
     echo "ok (rendered): $desc"
   else
     echo "FAIL (pattern not rendered: $pattern): $desc"
