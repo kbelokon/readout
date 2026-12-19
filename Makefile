@@ -6,16 +6,16 @@
 
 # Pinned templ codegen binary; must match the github.com/a-h/templ version in
 # go.mod. `make tools` (re)installs it at the pinned version.
-TEMPL_VERSION := v0.3.1020
+TEMPL_VERSION := v0.3.1118
 
 # Official Playwright image, pinned to the @playwright/test version in
 # tests/e2e/package.json. The `e2e-docker` target verifies the two agree before
 # running, so the pin cannot drift silently. Always linux/amd64 (the local
 # daemon is arm64; Rosetta emulation runs it).
-PLAYWRIGHT_IMAGE := mcr.microsoft.com/playwright:v1.64.1-noble
+PLAYWRIGHT_IMAGE := mcr.microsoft.com/playwright:v1.66.1-noble
 
-# Go 1.27's Darwin race linker emits -Wl,-U,..., which Zig 0.16 does not
-# implement. Keep Zig for normal cgo/mutation work and use Apple ld only here.
+# Use Apple ld for Go 1.27's Darwin race linker flags (-Wl,-U,...).
+# Keep Zig for normal cgo and mutation work.
 RACE_CC_ENV :=
 ifeq ($(shell uname -s),Darwin)
 RACE_CC_ENV := CC=/usr/bin/clang

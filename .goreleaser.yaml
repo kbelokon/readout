@@ -2,7 +2,7 @@ version: 2
 project_name: readout
 before:
   hooks:
-    - go install github.com/a-h/templ/cmd/templ@v0.3.1020
+    - go install github.com/a-h/templ/cmd/templ@v0.3.1118
     - templ generate
 builds:
   - id: readout
