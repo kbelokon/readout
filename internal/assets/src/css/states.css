@@ -248,8 +248,14 @@
        and scoped under the `.ro-rd` content marker like the chips editor. */
     .ro-rd .rel { position: relative; }
     .ro-rd .ro-pop { display: none; position: absolute; right: 0; top: calc(100% + 6px); z-index: 70;
-        width: 272px; padding: 5px; background: var(--surface); border: 1px solid var(--border-strong);
+        width: 288px; padding: 5px; background: var(--surface); border: 1px solid var(--border-strong);
         border-radius: var(--radius); box-shadow: var(--shadow-pop); }
+    /* On narrow screens align the popover with the full title row so its left edge stays visible. */
+    @media (max-width: 360px) {
+        .ro-rd .ro-title-row { position: relative; }
+        .ro-rd .ro-title-row .rel { position: static; }
+        .ro-rd .ro-pop { max-width: 100%; }
+    }
     .ro-rd .ro-pop.is-open { display: block; }
     .ro-rd .ro-pop .pop-head { font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em;
         text-transform: uppercase; color: var(--text-faint); padding: 7px 9px 4px; }
