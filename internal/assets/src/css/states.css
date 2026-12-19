@@ -248,7 +248,7 @@
        and scoped under the `.ro-rd` content marker like the chips editor. */
     .ro-rd .rel { position: relative; }
     .ro-rd .ro-pop { display: none; position: absolute; right: 0; top: calc(100% + 6px); z-index: 70;
-        width: 260px; padding: 5px; background: var(--surface); border: 1px solid var(--border-strong);
+        width: 272px; padding: 5px; background: var(--surface); border: 1px solid var(--border-strong);
         border-radius: var(--radius); box-shadow: var(--shadow-pop); }
     .ro-rd .ro-pop.is-open { display: block; }
     .ro-rd .ro-pop .pop-head { font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em;
