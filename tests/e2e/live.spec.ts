@@ -653,7 +653,11 @@ test("the first failed reconnect ends the stale grace early", async ({
   const streams = streamLog(page);
   await enableLive(page);
   const banner = page.locator(".ro-stale-banner");
-  await page.clock.install();
+  // install() alone keeps ticking. Pause before going offline so even a
+  // zero-delay retry waits for fastForward instead of racing the assertions.
+  const now = Date.now();
+  await page.clock.install({ time: now - 10_000 });
+  await page.clock.pauseAt(now);
 
   // Every reconnect from here fails at the browser boundary.
   await page.route("**/_stream*", (route) => route.abort());
