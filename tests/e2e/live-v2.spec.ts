@@ -951,13 +951,21 @@ test('an ro-live frame completes v2 negotiation when a proxy strips response hea
   expect(await liveStats(page)).toMatchObject({ state: 'open', seq: 1 });
 });
 
+// The first retry can fire immediately. Stop time until the test has checked
+// the disconnected state and explicitly advances the retry timer.
+async function pauseRetryClock(page: Page): Promise<void> {
+  const now = Date.now();
+  await page.clock.install({ time: now - 10_000 });
+  await page.clock.pauseAt(now);
+}
+
 test('a stream fetch held past the first-frame deadline reconnects and marks the rows stale', async ({
   page,
 }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'desktop Live controls');
   await installLiveTransportProbe(page);
   await page.goto(PODS);
-  await page.clock.install();
+  await pauseRetryClock(page);
   const held = await holdNextStreamRequest(page);
 
   await enableLive(page);
@@ -1014,7 +1022,7 @@ test('a negotiated 200 stream without a first frame reconnects rather than falli
   test.skip(testInfo.project.name !== 'desktop', 'desktop Live controls');
   await installLiveTransportProbe(page, { holdFirstFrame: true });
   await page.goto(PODS);
-  await page.clock.install();
+  await pauseRetryClock(page);
 
   const requestPromise = page.waitForRequest(isStreamRequest, { timeout: 10_000 });
   await enableLive(page);
@@ -1703,7 +1711,7 @@ test('mid-stream EOF reopens once with a fresh generation and one snapshot', asy
   await installLiveTransportProbe(page);
   await page.goto(PODS);
   const first = await openLiveV2(page);
-  await page.clock.install();
+  await pauseRetryClock(page);
   const statsBefore = await liveStats(page);
   const beforeEOF = await probeSnapshot(page);
   const listTraffic: string[] = [];
