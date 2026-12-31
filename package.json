@@ -33,7 +33,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
-    "@stryker-mutator/core": "10.2.0",
+    "@stryker-mutator/core": "10.3.0",
     "@stryker-mutator/typescript-checker": "10.2.0",
     "@stryker-mutator/vitest-runner": "10.2.0",
     "@testing-library/dom": "10.4.2",
